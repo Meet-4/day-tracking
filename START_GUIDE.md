@@ -3,7 +3,7 @@
 Your entire project is now cleanly stored in a single Odoo 20 folder:
 
 ```text
-D:\Odoo\day_tracking\
+D:\FAKE PROJECT\Day tracking\
 ├── START_GUIDE.md          ← This guide
 └── day_tracking\           ← The Odoo 20 custom module (Life.Dev)
     ├── __init__.py
@@ -60,7 +60,7 @@ Odoo runs as a Windows Service named **`odoo-server-20.0`** using PostgreSQL (**
 
 ## 4. How to Apply Code Changes Later
 
-If you edit any Python or XML file inside `D:\Odoo\day_tracking\day_tracking`:
+If you edit any Python or XML file inside `D:\FAKE PROJECT\Day tracking\day_tracking`:
 
 ```powershell
 & "D:\Odoo\python\python.exe" "D:\Odoo\server\odoo-bin" -c "D:\Odoo\server\odoo.conf" -d rd-demo -u day_tracking --stop-after-init --no-http
@@ -75,7 +75,7 @@ Then restart **`odoo-server-20.0`** and press **`Ctrl + Shift + R`** in the brow
 File: `D:\Odoo\server\odoo.conf`
 
 ```ini
-addons_path = D:\Odoo\server\odoo\addons,D:\Odoo\server\addons,D:\Odoo\day_tracking
+addons_path = D:\Odoo\server\odoo\addons,D:\Odoo\server\addons,D:\FAKE PROJECT\Day tracking
 bin_path = D:\Odoo\thirdparty
 pg_path = D:\Odoo\PostgreSQL\bin
 ```
