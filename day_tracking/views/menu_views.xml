@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="day_tracking_menu_root"
+        name="Life.Dev"
+        sequence="15"
+        web_icon="day_tracking,static/description/icon.png"
+        action="day_tracking_dashboard_action"
+    />
+
+    <menuitem
+        id="day_tracking_menu_dashboard"
+        name="Dashboard"
+        parent="day_tracking_menu_root"
+        action="day_tracking_dashboard_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="day_tracking_menu_agenda"
+        name="Agenda"
+        parent="day_tracking_menu_root"
+        action="day_tracking_agenda_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="day_tracking_menu_todo"
+        name="Todo Board"
+        parent="day_tracking_menu_root"
+        sequence="30"
+    />
+
+    <menuitem
+        id="day_tracking_menu_todo_kanban"
+        name="Kanban Board"
+        parent="day_tracking_menu_todo"
+        action="day_tracking_task_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="day_tracking_menu_todo_owl"
+        name="Quick Board"
+        parent="day_tracking_menu_todo"
+        action="day_tracking_task_owl_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="day_tracking_menu_hackathons_root"
+        name="Hackathons &amp; Leave"
+        parent="day_tracking_menu_root"
+        sequence="40"
+    />
+
+    <menuitem
+        id="day_tracking_menu_hackathons"
+        name="Hackathons"
+        parent="day_tracking_menu_hackathons_root"
+        action="day_tracking_hackathon_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="day_tracking_menu_leaves"
+        name="Leave Records"
+        parent="day_tracking_menu_hackathons_root"
+        action="day_tracking_leave_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="day_tracking_menu_academic"
+        name="College Work"
+        parent="day_tracking_menu_root"
+        action="day_tracking_academic_event_action"
+        sequence="50"
+    />
+
+    <menuitem
+        id="day_tracking_menu_expenses"
+        name="Expenses"
+        parent="day_tracking_menu_root"
+        action="day_tracking_expense_action"
+        sequence="60"
+    />
+
+    <menuitem
+        id="day_tracking_menu_focus_root"
+        name="Focus Timer"
+        parent="day_tracking_menu_root"
+        sequence="70"
+    />
+
+    <menuitem
+        id="day_tracking_menu_focus_timer"
+        name="Pomodoro Timer"
+        parent="day_tracking_menu_focus_root"
+        action="day_tracking_focus_timer_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="day_tracking_menu_focus_history"
+        name="Session History"
+        parent="day_tracking_menu_focus_root"
+        action="day_tracking_focus_session_action"
+        sequence="20"
+    />
+</odoo>

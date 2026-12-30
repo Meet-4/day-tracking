@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+day_tracking_task_user_own,day.tracking.task user own records,day.tracking.task,base.group_user,crud,"[('user_id', '=', user.id)]"
+day_tracking_task_manager_all,day.tracking.task manager all records,day.tracking.task,day_tracking.day_tracking_group_manager,crud,
+day_tracking_agenda_user_own,day.tracking.agenda user own records,day.tracking.agenda,base.group_user,crud,"[('user_id', '=', user.id)]"
+day_tracking_agenda_manager_all,day.tracking.agenda manager all records,day.tracking.agenda,day_tracking.day_tracking_group_manager,crud,
+day_tracking_hackathon_user_own,day.tracking.hackathon user own records,day.tracking.hackathon,base.group_user,crud,"[('user_id', '=', user.id)]"
+day_tracking_hackathon_manager_all,day.tracking.hackathon manager all records,day.tracking.hackathon,day_tracking.day_tracking_group_manager,crud,
+day_tracking_leave_user_own,day.tracking.leave user own records,day.tracking.leave,base.group_user,crud,"[('user_id', '=', user.id)]"
+day_tracking_leave_manager_all,day.tracking.leave manager all records,day.tracking.leave,day_tracking.day_tracking_group_manager,crud,
+day_tracking_academic_event_user_own,day.tracking.academic.event user own records,day.tracking.academic.event,base.group_user,crud,"[('user_id', '=', user.id)]"
+day_tracking_academic_event_manager_all,day.tracking.academic.event manager all records,day.tracking.academic.event,day_tracking.day_tracking_group_manager,crud,
+day_tracking_expense_user_own,day.tracking.expense user own records,day.tracking.expense,base.group_user,crud,"[('user_id', '=', user.id)]"
+day_tracking_expense_manager_all,day.tracking.expense manager all records,day.tracking.expense,day_tracking.day_tracking_group_manager,crud,
+day_tracking_focus_session_user_own,day.tracking.focus.session user own records,day.tracking.focus.session,base.group_user,crud,"[('user_id', '=', user.id)]"
+day_tracking_focus_session_manager_all,day.tracking.focus.session manager all records,day.tracking.focus.session,day_tracking.day_tracking_group_manager,crud,

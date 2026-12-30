@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="day_tracking_focus_timer_action" model="ir.actions.client">
+        <field name="name">Focus Timer</field>
+        <field name="tag">day_tracking.focus_timer</field>
+    </record>
+
+    <record id="day_tracking_focus_session_view_list" model="ir.ui.view">
+        <field name="name">day.tracking.focus.session.view.list</field>
+        <field name="model">day.tracking.focus.session</field>
+        <field name="arch" type="xml">
+            <list string="Focus Session History">
+                <field name="start_time"/>
+                <field name="name"/>
+                <field name="session_type" widget="badge"
+                    decoration-primary="session_type == 'work'"
+                    decoration-success="session_type == 'short_break'"
+                    decoration-info="session_type == 'long_break'"/>
+                <field name="duration" sum="Total Minutes"/>
+                <field name="date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="day_tracking_focus_session_view_form" model="ir.ui.view">
+        <field name="name">day.tracking.focus.session.view.form</field>
+        <field name="model">day.tracking.focus.session</field>
+        <field name="arch" type="xml">
+            <form string="Focus Session">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="session_type"/>
+                            <field name="duration"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="start_time"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="What did you focus on?"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="day_tracking_focus_session_view_graph" model="ir.ui.view">
+        <field name="name">day.tracking.focus.session.view.graph</field>
+        <field name="model">day.tracking.focus.session</field>
+        <field name="arch" type="xml">
+            <graph string="Focus Time by Day" type="bar">
+                <field name="date" interval="day"/>
+                <field name="duration" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="day_tracking_focus_session_view_search" model="ir.ui.view">
+        <field name="name">day.tracking.focus.session.view.search</field>
+        <field name="model">day.tracking.focus.session</field>
+        <field name="arch" type="xml">
+            <search string="Search Focus Sessions">
+                <field name="name"/>
+                <filter string="Focus Work" name="filter_work" domain="[('session_type', '=', 'work')]"/>
+                <filter string="Breaks" name="filter_breaks" domain="[('session_type', 'in', ['short_break', 'long_break'])]"/>
+                <separator/>
+                <filter string="Type" name="group_type" context="{'group_by': 'session_type'}"/>
+                <filter string="Date" name="group_date" context="{'group_by': 'date:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="day_tracking_focus_session_action" model="ir.actions.act_window">
+        <field name="name">Session History</field>
+        <field name="res_model">day.tracking.focus.session</field>
+        <field name="view_mode">list,graph,form</field>
+    </record>
+</odoo>

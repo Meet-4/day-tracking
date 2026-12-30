@@ -1,0 +1,304 @@
+.o_day_tracking_shell {
+    display: flex;
+    height: 100%;
+    min-height: calc(100vh - 46px);
+    background: var(--o-dt-bg);
+    color: var(--o-dt-text);
+    overflow: hidden;
+}
+
+.o_day_tracking_sidebar {
+    width: 248px;
+    flex-shrink: 0;
+    background: var(--o-dt-surface);
+    border-right: 1px solid var(--o-dt-border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.25rem;
+    gap: 0.5rem;
+}
+
+.o_day_tracking_brand {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--o-dt-primary);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_day_tracking_nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+}
+
+.o_day_tracking_nav_item {
+    border: none;
+    background: transparent;
+    color: var(--o-dt-text);
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.o_day_tracking_nav_item:hover {
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--o-dt-primary);
+}
+
+.o_day_tracking_nav_active {
+    background: var(--o-dt-primary);
+    color: #fff;
+}
+
+.o_day_tracking_nav_active:hover {
+    background: var(--o-dt-primary);
+    color: #fff;
+}
+
+.o_day_tracking_sidebar_footer {
+    border-top: 1px solid var(--o-dt-border);
+    padding-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--o-dt-muted);
+}
+
+.o_day_tracking_main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.o_day_tracking_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.o_day_tracking_welcome {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.o_day_tracking_subtitle {
+    color: var(--o-dt-muted);
+    margin: 0.25rem 0 0;
+}
+
+.o_day_tracking_kpi_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.o_day_tracking_card {
+    background: var(--o-dt-surface);
+    border: 1px solid var(--o-dt-border);
+    border-radius: var(--o-dt-radius);
+    padding: 1.35rem;
+    box-shadow: var(--o-dt-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.o_day_tracking_card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--o-dt-shadow-lg);
+}
+
+.o_day_tracking_card_label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--o-dt-muted);
+    margin: 0;
+}
+
+.o_day_tracking_card_value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--o-dt-primary);
+    line-height: 1.15;
+}
+
+.o_day_tracking_card_meta {
+    font-size: 0.82rem;
+    color: var(--o-dt-muted);
+    margin: 0;
+}
+
+.o_day_tracking_two_col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+
+.o_day_tracking_section_title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+
+.o_day_tracking_bar_chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.6rem;
+    height: 170px;
+    padding-top: 1rem;
+}
+
+.o_day_tracking_bar_col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 0.35rem;
+}
+
+.o_day_tracking_bar_value {
+    font-size: 0.72rem;
+    color: var(--o-dt-muted);
+    font-weight: 600;
+}
+
+.o_day_tracking_bar_track {
+    width: 100%;
+    max-width: 36px;
+    flex: 1;
+    background: var(--o-dt-bg);
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.o_day_tracking_bar_fill {
+    width: 100%;
+    background: linear-gradient(180deg, var(--o-dt-secondary), var(--o-dt-primary));
+    border-radius: 8px 8px 0 0;
+    min-height: 4px;
+    transition: height 0.3s ease;
+}
+
+.o_day_tracking_bar_label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--o-dt-muted);
+}
+
+.o_day_tracking_progress_row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.7rem;
+}
+
+.o_day_tracking_progress_header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.o_day_tracking_progress_track {
+    height: 10px;
+    background: var(--o-dt-bg);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.o_day_tracking_progress_fill {
+    height: 100%;
+    background: var(--o-dt-primary);
+    border-radius: 999px;
+}
+
+.o_day_tracking_list_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--o-dt-border);
+    gap: 0.75rem;
+}
+
+.o_day_tracking_list_item:last-child {
+    border-bottom: none;
+}
+
+.o_day_tracking_badge_lecture {
+    background: #dbeafe;
+    color: #1e3a8a;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.o_day_tracking_badge_lab {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.o_day_tracking_badge_assignment {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.o_day_tracking_badge_leave {
+    background: var(--o-dt-success-bg);
+    color: var(--o-dt-success);
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.o_day_tracking_empty {
+    color: var(--o-dt-muted);
+    font-size: 0.88rem;
+    padding: 0.75rem 0;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .o_day_tracking_shell {
+        flex-direction: column;
+    }
+    .o_day_tracking_sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--o-dt-border);
+    }
+    .o_day_tracking_nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}

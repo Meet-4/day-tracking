@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="day_tracking_academic_event_view_list" model="ir.ui.view">
+        <field name="name">day.tracking.academic.event.view.list</field>
+        <field name="model">day.tracking.academic.event</field>
+        <field name="arch" type="xml">
+            <list string="College Work" decoration-muted="is_done">
+                <field name="name"/>
+                <field name="event_type" widget="badge"
+                    decoration-info="event_type == 'lecture'"
+                    decoration-warning="event_type == 'lab'"
+                    decoration-danger="event_type == 'assignment'"/>
+                <field name="course" optional="show"/>
+                <field name="date"/>
+                <field name="end_date" optional="hide"/>
+                <field name="is_done" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="day_tracking_academic_event_view_calendar" model="ir.ui.view">
+        <field name="name">day.tracking.academic.event.view.calendar</field>
+        <field name="model">day.tracking.academic.event</field>
+        <field name="arch" type="xml">
+            <calendar string="College Calendar" date_start="date" date_stop="end_date" color="color" mode="month">
+                <field name="name"/>
+                <field name="event_type" filters="1"/>
+                <field name="course"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="day_tracking_academic_event_view_form" model="ir.ui.view">
+        <field name="name">day.tracking.academic.event.view.form</field>
+        <field name="model">day.tracking.academic.event</field>
+        <field name="arch" type="xml">
+            <form string="Academic Event">
+                <header>
+                    <button name="action_toggle_done" type="object" string="Mark Completed" class="btn-success" invisible="is_done"/>
+                    <button name="action_toggle_done" type="object" string="Reopen" invisible="not is_done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Data Structures Assignment 3"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="event_type"/>
+                            <field name="course" placeholder="e.g. CS201"/>
+                            <field name="is_done"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Room number, submission link, or syllabus notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="day_tracking_academic_event_view_search" model="ir.ui.view">
+        <field name="name">day.tracking.academic.event.view.search</field>
+        <field name="model">day.tracking.academic.event</field>
+        <field name="arch" type="xml">
+            <search string="Search College Work">
+                <field name="name"/>
+                <field name="course"/>
+                <filter string="Lectures" name="filter_lecture" domain="[('event_type', '=', 'lecture')]"/>
+                <filter string="Labs" name="filter_lab" domain="[('event_type', '=', 'lab')]"/>
+                <filter string="Assignments" name="filter_assignment" domain="[('event_type', '=', 'assignment')]"/>
+                <separator/>
+                <filter string="Pending" name="filter_pending" domain="[('is_done', '=', False)]"/>
+                <filter string="Completed" name="filter_done" domain="[('is_done', '=', True)]"/>
+                <separator/>
+                <filter string="Category" name="group_type" context="{'group_by': 'event_type'}"/>
+                <filter string="Course" name="group_course" context="{'group_by': 'course'}"/>
+                <filter string="Date" name="group_date" context="{'group_by': 'date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="day_tracking_academic_event_action" model="ir.actions.act_window">
+        <field name="name">College Work</field>
+        <field name="res_model">day.tracking.academic.event</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your lectures, labs, and assignments</p>
+            <p>Keep all academic deadlines organized in one calendar.</p>
+        </field>
+    </record>
+</odoo>

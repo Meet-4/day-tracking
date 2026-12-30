@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="day_tracking.TodoBoard">
+        <div class="o_day_tracking_todo_page">
+            <header class="o_day_tracking_todo_header">
+                <h1 class="o_day_tracking_todo_title">Todo Board</h1>
+                <div class="o_day_tracking_todo_controls">
+                    <input
+                        type="text"
+                        class="o_day_tracking_search_input"
+                        placeholder="Search tasks..."
+                        t-att-value="this.state.search"
+                        t-on-input="this.onSearchInput"
+                    />
+                    <button class="o_day_tracking_btn_primary" t-on-click="this.openNewModal">+ Add Task</button>
+                </div>
+            </header>
+
+            <div t-if="this.state.loading" class="o_day_tracking_empty">Loading tasks...</div>
+
+            <div t-else="" class="o_day_tracking_board_grid">
+                <t t-foreach="this.columns" t-as="col" t-key="col.id">
+                    <section
+                        t-att-class="'o_day_tracking_column' + (this.state.dragOverColumn === col.id ? ' o_day_tracking_column_drag_over' : '')"
+                        t-on-dragover.prevent="() => this.onDragOver(col.id)"
+                        t-on-dragleave="() => this.onDragLeave(col.id)"
+                        t-on-drop.prevent="() => this.onDrop(col.id)"
+                    >
+                        <div class="o_day_tracking_column_header">
+                            <span><t t-out="col.label"/></span>
+                            <span class="o_day_tracking_count_badge"><t t-out="this.tasksForColumn(col.id).length"/></span>
+                        </div>
+                        <div class="o_day_tracking_task_list">
+                            <t t-foreach="this.tasksForColumn(col.id)" t-as="task" t-key="task.id">
+                                <article
+                                    class="o_day_tracking_task_card"
+                                    draggable="true"
+                                    t-on-dragstart="() => this.onDragStart(task.id)"
+                                >
+                                    <div class="o_day_tracking_task_title"><t t-out="task.name"/></div>
+                                    <p t-if="task.description" class="o_day_tracking_task_desc"><t t-out="task.description"/></p>
+                                    <div class="o_day_tracking_task_meta">
+                                        <span>
+                                            <t t-if="task.due_date">Due: <t t-out="task.due_date"/></t>
+                                            <t t-else="">No due date</t>
+                                        </span>
+                                        <div class="o_day_tracking_task_actions">
+                                            <button t-if="col.id !== 'todo'" class="o_day_tracking_icon_btn" title="Move Left" aria-label="Move Left" t-on-click="() => this.moveTask(task, col.id === 'done' ? 'in_progress' : 'todo')">←</button>
+                                            <button t-if="col.id !== 'done'" class="o_day_tracking_icon_btn" title="Move Right" aria-label="Move Right" t-on-click="() => this.moveTask(task, col.id === 'todo' ? 'in_progress' : 'done')">→</button>
+                                            <button class="o_day_tracking_icon_btn o_day_tracking_icon_btn_danger" title="Delete Task" aria-label="Delete Task" t-on-click="() => this.deleteTask(task.id)">✕</button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </t>
+                            <div t-if="!this.tasksForColumn(col.id).length" class="o_day_tracking_empty">No tasks here</div>
+                        </div>
+                    </section>
+                </t>
+            </div>
+
+            <div t-if="this.state.showModal" class="o_day_tracking_modal_backdrop">
+                <form class="o_day_tracking_modal" t-on-submit.prevent="this.createTask">
+                    <h2 class="h5 fw-bold m-0">New Task</h2>
+                    <input
+                        type="text"
+                        class="o_day_tracking_field_input"
+                        placeholder="Task title"
+                        t-att-value="this.state.form.name"
+                        t-on-input="(ev) => this.state.form.name = ev.target.value"
+                        required="required"
+                    />
+                    <textarea
+                        rows="3"
+                        class="o_day_tracking_field_input"
+                        placeholder="Description (optional)"
+                        t-att-value="this.state.form.description"
+                        t-on-input="(ev) => this.state.form.description = ev.target.value"
+                    />
+                    <input
+                        type="date"
+                        class="o_day_tracking_field_input"
+                        t-att-value="this.state.form.due_date"
+                        t-on-input="(ev) => this.state.form.due_date = ev.target.value"
+                    />
+                    <div class="d-flex justify-content-end gap-2 mt-2">
+                        <button type="button" class="o_day_tracking_btn_outline" t-on-click="this.closeModal">Cancel</button>
+                        <button type="submit" class="o_day_tracking_btn_primary">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </t>
+</templates>

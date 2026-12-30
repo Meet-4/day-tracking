@@ -1,0 +1,334 @@
+:root {
+    --o-dt-primary: #4f46e5;
+    --o-dt-primary-hover: #4338ca;
+    --o-dt-secondary: #818cf8;
+    --o-dt-bg: #f3f4f6;
+    --o-dt-surface: #ffffff;
+    --o-dt-text: #1f2937;
+    --o-dt-muted: #6b7280;
+    --o-dt-border: #e5e7eb;
+    --o-dt-radius: 12px;
+    --o-dt-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+    --o-dt-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+    --o-dt-success: #16a34a;
+    --o-dt-success-bg: rgba(34, 197, 94, 0.12);
+    --o-dt-danger: #ef4444;
+    --o-dt-danger-bg: rgba(239, 68, 68, 0.12);
+}
+
+/* Todo Board (OWL Quick Board) */
+.o_day_tracking_todo_page {
+    background: var(--o-dt-bg);
+    color: var(--o-dt-text);
+    padding: 1.5rem 2rem;
+    min-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.o_day_tracking_todo_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.o_day_tracking_todo_title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.o_day_tracking_todo_controls {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.o_day_tracking_search_input {
+    border: 1px solid var(--o-dt-border);
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    background: var(--o-dt-surface);
+    color: var(--o-dt-text);
+    min-width: 220px;
+}
+
+.o_day_tracking_btn_primary {
+    background: var(--o-dt-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.55rem 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.o_day_tracking_btn_primary:hover {
+    background: var(--o-dt-primary-hover);
+}
+
+.o_day_tracking_btn_outline {
+    background: var(--o-dt-surface);
+    color: var(--o-dt-text);
+    border: 1px solid var(--o-dt-border);
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.o_day_tracking_board_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(260px, 1fr));
+    gap: 1.25rem;
+    flex: 1;
+}
+
+.o_day_tracking_column {
+    background: var(--o-dt-surface);
+    border: 1px solid var(--o-dt-border);
+    border-radius: var(--o-dt-radius);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--o-dt-shadow);
+    min-height: 360px;
+}
+
+.o_day_tracking_column_drag_over {
+    border-color: var(--o-dt-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.o_day_tracking_column_header {
+    padding: 0.9rem 1rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--o-dt-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.o_day_tracking_count_badge {
+    background: var(--o-dt-primary);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+}
+
+.o_day_tracking_task_list {
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.o_day_tracking_task_card {
+    background: var(--o-dt-bg);
+    border: 1px solid var(--o-dt-border);
+    border-radius: 10px;
+    padding: 0.9rem;
+    cursor: grab;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.o_day_tracking_task_card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--o-dt-shadow);
+}
+
+.o_day_tracking_task_title {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.o_day_tracking_task_desc {
+    font-size: 0.83rem;
+    color: var(--o-dt-muted);
+    margin: 0;
+}
+
+.o_day_tracking_task_meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.35rem;
+    font-size: 0.76rem;
+    color: var(--o-dt-muted);
+}
+
+.o_day_tracking_task_actions {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.o_day_tracking_icon_btn {
+    border: 1px solid var(--o-dt-border);
+    background: var(--o-dt-surface);
+    color: var(--o-dt-text);
+    border-radius: 6px;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.o_day_tracking_icon_btn:hover {
+    background: var(--o-dt-primary);
+    color: #fff;
+    border-color: var(--o-dt-primary);
+}
+
+.o_day_tracking_icon_btn_danger:hover {
+    background: var(--o-dt-danger);
+    border-color: var(--o-dt-danger);
+}
+
+.o_day_tracking_modal_backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+}
+
+.o_day_tracking_modal {
+    background: var(--o-dt-surface);
+    border: 1px solid var(--o-dt-border);
+    border-radius: var(--o-dt-radius);
+    box-shadow: var(--o-dt-shadow-lg);
+    width: 100%;
+    max-width: 440px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.o_day_tracking_field_input {
+    width: 100%;
+    border: 1px solid var(--o-dt-border);
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    background: var(--o-dt-bg);
+    color: var(--o-dt-text);
+}
+
+/* Focus Timer */
+.o_day_tracking_focus_page {
+    background: var(--o-dt-bg);
+    color: var(--o-dt-text);
+    padding: 2rem;
+    min-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.o_day_tracking_focus_modes {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--o-dt-surface);
+    padding: 0.35rem;
+    border-radius: 10px;
+    border: 1px solid var(--o-dt-border);
+}
+
+.o_day_tracking_mode_btn {
+    border: none;
+    background: transparent;
+    color: var(--o-dt-muted);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.o_day_tracking_mode_btn_active {
+    background: var(--o-dt-primary);
+    color: #fff;
+}
+
+.o_day_tracking_timer_ring {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: var(--o-dt-surface);
+    border: 10px solid var(--o-dt-primary);
+    box-shadow: 0 0 28px rgba(79, 70, 229, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.o_day_tracking_timer_ring_break {
+    border-color: var(--o-dt-success);
+    box-shadow: 0 0 28px rgba(22, 163, 74, 0.2);
+}
+
+.o_day_tracking_timer_display {
+    font-size: 3.75rem;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    line-height: 1;
+}
+
+.o_day_tracking_timer_label {
+    font-size: 0.9rem;
+    color: var(--o-dt-muted);
+    font-weight: 600;
+}
+
+.o_day_tracking_timer_actions {
+    display: flex;
+    gap: 0.85rem;
+}
+
+.o_day_tracking_focus_stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(160px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 680px;
+}
+
+.o_day_tracking_focus_history {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.o_day_tracking_session_row {
+    background: var(--o-dt-surface);
+    border: 1px solid var(--o-dt-border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (max-width: 960px) {
+    .o_day_tracking_board_grid {
+        grid-template-columns: 1fr;
+    }
+    .o_day_tracking_focus_stats {
+        grid-template-columns: 1fr;
+    }
+}

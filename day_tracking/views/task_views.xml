@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="day_tracking_task_view_kanban" model="ir.ui.view">
+        <field name="name">day.tracking.task.view.kanban</field>
+        <field name="model">day.tracking.task</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" class="o_kanban_small_column" quick_create="true" records_draggable="true">
+                <field name="status"/>
+                <field name="priority"/>
+                <field name="due_date"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <field name="name" class="fw-bold fs-6"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="description" class="text-muted small mb-2"/>
+                        <div class="d-flex justify-content-between align-items-center mt-auto pt-1 border-top">
+                            <field name="due_date" class="small text-muted"/>
+                            <span t-if="record.status.raw_value === 'done'" class="badge text-bg-success">Done</span>
+                            <span t-elif="record.status.raw_value === 'in_progress'" class="badge text-bg-primary">In Progress</span>
+                            <span t-else="" class="badge text-bg-secondary">To Do</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="day_tracking_task_view_list" model="ir.ui.view">
+        <field name="name">day.tracking.task.view.list</field>
+        <field name="model">day.tracking.task</field>
+        <field name="arch" type="xml">
+            <list string="Tasks" decoration-muted="status == 'done'" decoration-danger="priority == '3' and status != 'done'">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="priority" widget="priority"/>
+                <field name="status" widget="badge" decoration-success="status == 'done'" decoration-info="status == 'in_progress'"/>
+                <field name="due_date"/>
+                <field name="completed_date" optional="show"/>
+                <field name="description" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="day_tracking_task_view_form" model="ir.ui.view">
+        <field name="name">day.tracking.task.view.form</field>
+        <field name="model">day.tracking.task</field>
+        <field name="arch" type="xml">
+            <form string="Task">
+                <header>
+                    <button name="action_mark_todo" type="object" string="To Do" invisible="status == 'todo'"/>
+                    <button name="action_mark_in_progress" type="object" string="Start Progress" class="btn-primary" invisible="status == 'in_progress'"/>
+                    <button name="action_mark_done" type="object" string="Mark Done" class="btn-success" invisible="status == 'done'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="todo,in_progress,done" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Finish Algorithms Assignment"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="priority" widget="priority"/>
+                            <field name="due_date"/>
+                        </group>
+                        <group>
+                            <field name="completed_date" readonly="1" invisible="not completed_date"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Add task details, links, or notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="day_tracking_task_view_search" model="ir.ui.view">
+        <field name="name">day.tracking.task.view.search</field>
+        <field name="model">day.tracking.task</field>
+        <field name="arch" type="xml">
+            <search string="Search Tasks">
+                <field name="name"/>
+                <field name="description"/>
+                <filter string="To Do" name="filter_todo" domain="[('status', '=', 'todo')]"/>
+                <filter string="In Progress" name="filter_in_progress" domain="[('status', '=', 'in_progress')]"/>
+                <filter string="Completed" name="filter_done" domain="[('status', '=', 'done')]"/>
+                <separator/>
+                <filter string="Pending" name="filter_pending" domain="[('status', '!=', 'done')]"/>
+                <filter string="High / Urgent" name="filter_high" domain="[('priority', 'in', ['2', '3'])]"/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                <filter string="Priority" name="group_priority" context="{'group_by': 'priority'}"/>
+                <filter string="Due Date" name="group_due_date" context="{'group_by': 'due_date'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="day_tracking_task_action" model="ir.actions.act_window">
+        <field name="name">Todo Board</field>
+        <field name="res_model">day.tracking.task</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first task on Life.Dev</p>
+            <p>Organize work across To Do, In Progress, and Done with drag-and-drop.</p>
+        </field>
+    </record>
+
+    <record id="day_tracking_task_owl_action" model="ir.actions.client">
+        <field name="name">Quick Todo Board</field>
+        <field name="tag">day_tracking.todo_board</field>
+    </record>
+</odoo>

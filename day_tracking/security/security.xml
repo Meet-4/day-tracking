@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_day_tracking" model="ir.module.category">
+        <field name="name">Life.Dev</field>
+        <field name="description">Personal student productivity tracking</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="res_groups_privilege_day_tracking" model="res.groups.privilege">
+        <field name="name">Life.Dev</field>
+        <field name="category_id" ref="module_category_day_tracking"/>
+    </record>
+
+    <record id="day_tracking_group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="res_groups_privilege_day_tracking"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Full administrative access to all Life.Dev records.</field>
+    </record>
+</odoo>

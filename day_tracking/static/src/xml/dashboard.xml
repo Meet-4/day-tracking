@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="day_tracking.Dashboard">
+        <div class="o_day_tracking_shell">
+            <aside class="o_day_tracking_sidebar">
+                <div class="o_day_tracking_brand">
+                    <span>⚡ Life.Dev</span>
+                </div>
+                <nav class="o_day_tracking_nav" aria-label="Life.Dev Navigation">
+                    <button class="o_day_tracking_nav_item o_day_tracking_nav_active" t-on-click="this.refresh">
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="o_day_tracking_nav_item" t-on-click="() => this.openAction('day_tracking.day_tracking_agenda_action')">
+                        <span>Agenda</span>
+                    </button>
+                    <button class="o_day_tracking_nav_item" t-on-click="() => this.openAction('day_tracking.day_tracking_task_action')">
+                        <span>Todo Board</span>
+                    </button>
+                    <button class="o_day_tracking_nav_item" t-on-click="() => this.openAction('day_tracking.day_tracking_hackathon_action')">
+                        <span>Hackathons &amp; Leave</span>
+                    </button>
+                    <button class="o_day_tracking_nav_item" t-on-click="() => this.openAction('day_tracking.day_tracking_academic_event_action')">
+                        <span>College Work</span>
+                    </button>
+                    <button class="o_day_tracking_nav_item" t-on-click="() => this.openAction('day_tracking.day_tracking_expense_action')">
+                        <span>Expenses</span>
+                    </button>
+                    <button class="o_day_tracking_nav_item" t-on-click="() => this.openAction('day_tracking.day_tracking_focus_timer_action')">
+                        <span>Focus Timer</span>
+                    </button>
+                </nav>
+                <div class="o_day_tracking_sidebar_footer">
+                    <div class="fw-bold"><t t-out="this.state.data.user_name || 'Student'"/></div>
+                    <div><t t-out="this.state.data.today"/></div>
+                </div>
+            </aside>
+
+            <main class="o_day_tracking_main">
+                <div class="o_day_tracking_header">
+                    <div>
+                        <h1 class="o_day_tracking_welcome">Welcome back, <t t-out="this.state.data.user_name || 'Student'"/></h1>
+                        <p class="o_day_tracking_subtitle">Live overview of your tasks, focus time, events, and expenses.</p>
+                    </div>
+                    <button class="o_day_tracking_btn_primary" t-on-click="this.refresh">Refresh</button>
+                </div>
+
+                <div t-if="this.state.loading" class="o_day_tracking_empty">Loading live dashboard data...</div>
+
+                <t t-else="">
+                    <div class="o_day_tracking_kpi_grid">
+                        <div class="o_day_tracking_card" t-on-click="() => this.openAction('day_tracking.day_tracking_task_action')" role="button">
+                            <h2 class="o_day_tracking_card_label">Total Tasks</h2>
+                            <div class="o_day_tracking_card_value"><t t-out="this.state.data.tasks.total"/></div>
+                            <p class="o_day_tracking_card_meta">
+                                <t t-out="this.state.data.tasks.done"/> done · <t t-out="this.state.data.tasks.pending"/> pending
+                            </p>
+                        </div>
+
+                        <div class="o_day_tracking_card" t-on-click="() => this.openAction('day_tracking.day_tracking_focus_timer_action')" role="button">
+                            <h2 class="o_day_tracking_card_label">Focus Time Today</h2>
+                            <div class="o_day_tracking_card_value"><t t-out="this.state.data.focus.today_minutes"/>m</div>
+                            <p class="o_day_tracking_card_meta">
+                                <t t-out="this.state.data.focus.today_count"/> Pomodoro session(s)
+                            </p>
+                        </div>
+
+                        <div class="o_day_tracking_card" t-on-click="() => this.openAction('day_tracking.day_tracking_hackathon_action')" role="button">
+                            <h2 class="o_day_tracking_card_label">Upcoming Hackathons</h2>
+                            <div class="o_day_tracking_card_value">
+                                <t t-if="this.state.data.hackathons.next">In <t t-out="this.state.data.hackathons.next.days_until"/>d</t>
+                                <t t-else="">0</t>
+                            </div>
+                            <p class="o_day_tracking_card_meta">
+                                <t t-if="this.state.data.hackathons.next"><t t-out="this.state.data.hackathons.next.name"/></t>
+                                <t t-else="">No upcoming hackathons</t>
+                            </p>
+                        </div>
+
+                        <div class="o_day_tracking_card" t-on-click="() => this.openAction('day_tracking.day_tracking_expense_action')" role="button">
+                            <h2 class="o_day_tracking_card_label">Monthly Expenses</h2>
+                            <div class="o_day_tracking_card_value"><t t-out="this.formatCurrency(this.state.data.expenses.monthly_total)"/></div>
+                            <p class="o_day_tracking_card_meta">
+                                <t t-out="this.state.data.expenses.monthly_count"/> transaction(s) this month
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="o_day_tracking_two_col">
+                        <section class="o_day_tracking_card">
+                            <h3 class="o_day_tracking_section_title">7-Day Focus Minutes</h3>
+                            <div class="o_day_tracking_bar_chart">
+                                <t t-foreach="this.state.data.focus.chart" t-as="day" t-key="day.date">
+                                    <div class="o_day_tracking_bar_col">
+                                        <span class="o_day_tracking_bar_value"><t t-out="day.minutes"/></span>
+                                        <div class="o_day_tracking_bar_track">
+                                            <div class="o_day_tracking_bar_fill" t-att-style="'height: ' + this.focusBarPercent(day.minutes) + '%'"/>
+                                        </div>
+                                        <span class="o_day_tracking_bar_label"><t t-out="day.label"/></span>
+                                    </div>
+                                </t>
+                            </div>
+                        </section>
+
+                        <section class="o_day_tracking_card">
+                            <h3 class="o_day_tracking_section_title">Monthly Expenses by Category</h3>
+                            <t t-if="this.state.data.expenses.categories.length">
+                                <t t-foreach="this.state.data.expenses.categories" t-as="cat" t-key="cat.category">
+                                    <div class="o_day_tracking_progress_row">
+                                        <div class="o_day_tracking_progress_header">
+                                            <span><t t-out="cat.category"/></span>
+                                            <span><t t-out="this.formatCurrency(cat.amount)"/></span>
+                                        </div>
+                                        <div class="o_day_tracking_progress_track">
+                                            <div class="o_day_tracking_progress_fill" t-att-style="'width: ' + this.expenseBarPercent(cat.amount) + '%'"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </t>
+                            <div t-else="" class="o_day_tracking_empty">No expenses recorded this month.</div>
+                        </section>
+                    </div>
+
+                    <div class="o_day_tracking_two_col">
+                        <section class="o_day_tracking_card">
+                            <h3 class="o_day_tracking_section_title">Upcoming Deadlines</h3>
+                            <t t-if="this.state.data.upcoming_deadlines.length">
+                                <t t-foreach="this.state.data.upcoming_deadlines" t-as="item" t-key="item.kind + '_' + item.id">
+                                    <div class="o_day_tracking_list_item">
+                                        <div>
+                                            <div class="fw-bold"><t t-out="item.title"/></div>
+                                            <span t-att-class="this.deadlineBadgeClass(item.status)"><t t-out="item.kind"/></span>
+                                        </div>
+                                        <span class="text-muted small"><t t-out="item.date"/></span>
+                                    </div>
+                                </t>
+                            </t>
+                            <div t-else="" class="o_day_tracking_empty">No upcoming deadlines in the next 7 days.</div>
+                        </section>
+
+                        <section class="o_day_tracking_card">
+                            <h3 class="o_day_tracking_section_title">Recent Activity</h3>
+                            <t t-if="this.state.data.recent_activities.length">
+                                <t t-foreach="this.state.data.recent_activities" t-as="act" t-key="act.kind + '_' + act.timestamp + '_' + act_index">
+                                    <div class="o_day_tracking_list_item">
+                                        <div>
+                                            <div class="fw-bold"><t t-out="act.title"/></div>
+                                            <div class="small text-muted"><t t-out="act.detail"/></div>
+                                        </div>
+                                        <span class="text-muted small"><t t-out="act.timestamp"/></span>
+                                    </div>
+                                </t>
+                            </t>
+                            <div t-else="" class="o_day_tracking_empty">No activity yet. Start by adding a task or focus session!</div>
+                        </section>
+                    </div>
+                </t>
+            </main>
+        </div>
+    </t>
+</templates>

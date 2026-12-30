@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="day_tracking_expense_view_list" model="ir.ui.view">
+        <field name="name">day.tracking.expense.view.list</field>
+        <field name="model">day.tracking.expense</field>
+        <field name="arch" type="xml">
+            <list string="Expenses">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="category" widget="badge"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="month_label" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="day_tracking_expense_view_form" model="ir.ui.view">
+        <field name="name">day.tracking.expense.view.form</field>
+        <field name="model">day.tracking.expense</field>
+        <field name="arch" type="xml">
+            <form string="Expense">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Cafeteria Lunch"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="category" placeholder="e.g. Food, Transport, Books"/>
+                            <field name="date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Receipt details or payment method..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="day_tracking_expense_view_graph" model="ir.ui.view">
+        <field name="name">day.tracking.expense.view.graph</field>
+        <field name="model">day.tracking.expense</field>
+        <field name="arch" type="xml">
+            <graph string="Expenses Analysis" type="bar">
+                <field name="category"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="day_tracking_expense_view_pivot" model="ir.ui.view">
+        <field name="name">day.tracking.expense.view.pivot</field>
+        <field name="model">day.tracking.expense</field>
+        <field name="arch" type="xml">
+            <pivot string="Expenses Breakdown">
+                <field name="month_label" type="row"/>
+                <field name="category" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="day_tracking_expense_view_search" model="ir.ui.view">
+        <field name="name">day.tracking.expense.view.search</field>
+        <field name="model">day.tracking.expense</field>
+        <field name="arch" type="xml">
+            <search string="Search Expenses">
+                <field name="name"/>
+                <field name="category"/>
+                <filter string="Category" name="group_category" context="{'group_by': 'category'}"/>
+                <filter string="Month" name="group_month" context="{'group_by': 'month_label'}"/>
+                <filter string="Date" name="group_date" context="{'group_by': 'date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="day_tracking_expense_action" model="ir.actions.act_window">
+        <field name="name">Expenses</field>
+        <field name="res_model">day.tracking.expense</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Track your personal expenses</p>
+            <p>Expenses automatically use your Odoo company currency.</p>
+        </field>
+    </record>
+</odoo>
